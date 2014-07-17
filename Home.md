@@ -2,6 +2,21 @@
 
 Given a model here is how you can control the index composition (the attributes that are searchable), and the payload (the document that is returned with a search result). 
 
+Assume you have the following schema.rb 
+
+```ruby
+ActiveRecord::Schema.define(version: 20140715234531) do
+
+  create_table "articles", force: true do |t|
+    t.string   "title"
+    t.text     "content"
+    t.date     "published_on"
+    t.datetime "created_at"
+    t.datetime "updated_at"
+  end
+
+end
+```
 **For full control on the index composition** define the mappings in the model class and pass the option dynamic set to false:
 
 ```ruby
