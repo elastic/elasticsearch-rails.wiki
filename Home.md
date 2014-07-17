@@ -1,6 +1,6 @@
 ## Usage Notes
 
-Given a model here is how you can control the index composition (the attributes that are searchable), and the payload. 
+Given a model here is how you can control the index composition (the attributes that are searchable), and the payload (the document that is returned with a search result). 
 
 **For full control on the index composition** define the mappings in the model class and pass the option dynamic set to false:
 
@@ -37,4 +37,4 @@ class Article
 end
 ```
 
-Note that the as_indexed_json must return an Hash where the keys are strings. 
+Note that the as_indexed_json must return an Hash where the keys are strings.
