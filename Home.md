@@ -5,17 +5,17 @@ Given a model here is how you can control the index composition (the attributes 
 **For full control on the index composition** define the mappings in the model class and pass the option dynamic set to false:
 
 ```ruby
-class Article
+class Article < ActiveRecord::Base
    include Elasticsearch::Model
    include Elasticsearch::Model::Callbacks
    mappings dynamic: 'false' do
-     indexes :title, analyzer: 'english', index_options: 'offsets'
+     indexes :title, type: 'string'
    end
 end
 ```
 
 Note that the payload will be composed by all the Article attributes because we have not overwritten as_indexed_json.
-If you set the mappings but the dynamic option is set to true then all the Article attributes will be used to build the index.
+If you define mappings but the dynamic option is set to true then all the Article attributes will be used to build the index.
 
 To verify this behavior make sure you create the index with 
 `Article.__elasticsearch__.create_index! force: true` 
@@ -24,7 +24,7 @@ To verify this behavior make sure you create the index with
 **For full control on the payload** overwrite the as_indexed_json method
 
 ```ruby
-class Article
+class Article< ActiveRecord::Base
   include Elasticsearch::Model
   include Elasticsearch::Model::Callbacks
   
