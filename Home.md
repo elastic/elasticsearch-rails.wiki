@@ -1,6 +1,6 @@
 ## Usage Notes
 
-Given a model here is how you can control the index composition, attributes that are searchable, and the payload. 
+Given a model here is how you can control the index composition (the attributes that are searchable), and the payload. 
 
 **For full control on the index composition** define the mappings in the model class and pass the option dynamic set to false:
 
