@@ -39,7 +39,7 @@ To verify this behavior make sure you create the index with
 **For full control on the payload** overwrite the as_indexed_json method
 
 ```ruby
-class Article< ActiveRecord::Base
+class Article < ActiveRecord::Base
   include Elasticsearch::Model
   include Elasticsearch::Model::Callbacks
   
